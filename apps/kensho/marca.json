@@ -1,0 +1,8 @@
+{
+  "nombre": "Kensho",
+  "eslogan": "Tu dojo en el celular",
+  "tienda": "Descárgala en Google Play",
+  "icono": "marca/icono.png",
+  "fuente": "marca/plus_jakarta_sans.ttf",
+  "colores": { "primario": "#C01025", "tinta": "#14161C", "gris": "#6B7280", "fondo": "#F6F7FA" }
+}

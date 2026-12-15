@@ -1,0 +1,10 @@
+.build/
+.swiftpm/
+.DS_Store
+# Videos pesados: fuera de Git (ver README, "Qué va en Git").
+salidas/
+apps/*/tomas/
+inspiracion/apps/*.mp4
+inspiracion/apps/*.mov
+inspiracion/juegos/*.mp4
+inspiracion/juegos/*.mov

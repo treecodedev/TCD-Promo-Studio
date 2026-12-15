@@ -1,0 +1,20 @@
+{
+  "formato": "vertical",
+  "escenas": [
+    { "tipo": "cifra", "dura": 2.0, "valor": 420, "prefijo": "$", "texto": "sin cobrar." },
+    { "tipo": "texto", "dura": 1.8, "lineas": ["¿Quién te", "*debe?*"] },
+    { "tipo": "telefono", "dura": 2.0, "toma": "01-resumen.mp4", "desde": 0.3, "velocidad": 0.6, "movimiento": "subir", "titulo": ["*Kensho*"] },
+    { "tipo": "telefono", "dura": 4.0, "toma": "02-pase-de-lista.mp4", "desde": 1.0, "velocidad": 1.4, "zoom": [1, 1.06], "titulo": ["Pasa lista", "*en segundos.*"] },
+    { "tipo": "telefono", "dura": 2.0, "toma": "03-pagos.mp4", "desde": 1.5, "velocidad": 2.0, "movimiento": "deslizar", "angulo": 10, "titulo": ["Cobra y envía"] },
+    { "tipo": "telefono", "dura": 3.0, "toma": "04-cobro.mp4", "desde": 3.0, "velocidad": 1.9, "zoom": [1, 1.1], "pivote": 0.6, "titulo": ["*el recibo.*"] },
+    { "tipo": "telefono", "dura": 2.5, "toma": "06-perfil-kenji.mp4", "desde": 3.3, "velocidad": 0.9, "zoom": [1, 1.18], "pivote": 0.28, "titulo": ["Cada *cinta.*"] },
+    { "tipo": "telefono", "dura": 2.0, "toma": "06-perfil-kenji.mp4", "desde": 5.6, "velocidad": 1.2, "zoom": [1.05, 1.15], "pivote": 0.5, "titulo": ["Cada *clase.*"] },
+    { "tipo": "tarjetas", "dura": 3.0, "items": [
+      { "valor": 148, "etiqueta": "alumnos activos", "estilo": "primario" },
+      { "valor": 83, "sufijo": " %", "etiqueta": "asistencia hoy", "estilo": "oscuro" },
+      { "valor": 5240, "prefijo": "$", "etiqueta": "cobrado este mes", "estilo": "claro" }
+    ] },
+    { "tipo": "dosTelefonos", "dura": 2.7, "izquierda": "09-pase-de-lista.png", "derecha": "10-pagos.png", "titulo": ["Todo tu *dojo.*"] },
+    { "tipo": "cierre", "dura": 4.0 }
+  ]
+}
