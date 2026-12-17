@@ -4,6 +4,7 @@
 # Videos pesados: fuera de Git (ver README, "Qué va en Git").
 salidas/
 apps/*/tomas/
+apps/*/musica/
 inspiracion/apps/*.mp4
 inspiracion/apps/*.mov
 inspiracion/juegos/*.mp4

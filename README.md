@@ -18,7 +18,7 @@ swift run -c release promo apps/kensho/guiones/promo-29s.json --formato ambos   
 swift herramientas/hoja.swift salidas/kensho/promo-29s-vertical.mp4 /tmp/hoja.jpg 2
 ```
 
-El video queda en `salidas/<app>/<guion>-<formato>.mp4`: 1080 × 1920 o 1920 × 1080, 30 fps, H.264, **sin audio** (la música se agrega al publicar en TikTok o en CapCut).
+El video queda en `salidas/<app>/<guion>-<formato>.mp4`: 1080 × 1920 o 1920 × 1080, 30 fps, H.264, con audio AAC estéreo a 48 kHz (ver [Audio](#audio)).
 
 ## Estructura
 
@@ -36,6 +36,7 @@ apps/<app>/
   marca/              ícono y fuente
   grabar.sh           cómo instalar la app y grabar sus tomas
   guiones/*.json      un archivo por video
+  musica/             pistas de música para los guiones (fuera de Git)
   tomas/              grabaciones (fuera de Git; se regeneran con grabar.sh)
 salidas/              videos terminados (fuera de Git)
 ```
@@ -65,6 +66,23 @@ En cualquier texto, lo que va entre asteriscos (`*en segundos.*`) sale en el col
 
 Todas llevan `tipo` y `dura` (segundos). En vertical el texto queda fuera del 15 % de arriba y del 20 % de abajo, donde TikTok pone sus botones; en horizontal el titular va a la izquierda y el teléfono a la derecha.
 
+### Audio
+
+```json
+{ "formato": "vertical", "audio": { "musica": "musica/pista.m4a", "volumen": 0.6, "desde": 12 }, "escenas": [ ... ] }
+```
+
+Todos los videos llevan los efectos aunque el guion no traiga `audio`. Para un video mudo: `"audio": { "efectos": false }`.
+
+| Campo | Qué hace |
+|---|---|
+| `efectos` | Efectos sintetizados en el motor y sincronizados con las animaciones: whoosh en cada corte y en los teléfonos que entran, pop en textos y tarjetas, tics mientras cuenta una cifra, golpe grave y campana en el cierre. `true` si se omite; `false` los quita |
+| `musica` | Pista de fondo (`.m4a`, `.mp3`, `.wav`, `.aiff`), relativa a `apps/<app>/`. Entra en 0.4 s y sale en los últimos 1.5 s |
+| `volumen` | Volumen de la música, 0–1; `0.6` si se omite |
+| `desde` | Segundo de la música donde empieza, para arrancar en su mejor parte; `0` si se omite |
+
+Para TikTok, Reels y Shorts conviene **solo efectos**, y el sonido en tendencia se pone en la app al publicar. Para YouTube y la ficha de Play Store, efectos y música. La música tiene que ser libre de derechos o con licencia para uso comercial. Los efectos de cada tipo de escena están en `efectos(_:)` (`motor/promo/Audio.swift`), con los mismos tiempos que sus animaciones.
+
 ## Agregar una app
 
 1. Crea `apps/<app>/` con `marca.json` (copia el de Kensho) y su carpeta `marca/` con el ícono (PNG cuadrado) y, si quieres, la fuente (`.ttf`; sin ella se usa la del sistema).
@@ -81,4 +99,4 @@ Las tomas se graban solo en emulador: `android.sh` se niega si `ANDROID_SERIAL` 
 
 ## Qué va en Git
 
-En Git: motor, herramientas, marcas, guiones, scripts de grabación, catálogo y hojas de contactos. Fuera de Git (`.gitignore`): tomas, videos de referencia y videos terminados, porque pesan mucho y se regeneran o se guardan en una carpeta sincronizada (Drive o iCloud). Si algún día conviene versionarlos, usar Git LFS.
+En Git: motor, herramientas, marcas, guiones, scripts de grabación, catálogo y hojas de contactos. Fuera de Git (`.gitignore`): tomas, música, videos de referencia y videos terminados, porque pesan mucho (y la música suele tener licencia) y se regeneran o se guardan en una carpeta sincronizada (Drive o iCloud). Si algún día conviene versionarlos, usar Git LFS.

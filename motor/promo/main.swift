@@ -2,7 +2,7 @@
 //
 //   swift run -c release promo apps/<app>/guiones/<guion>.json [--formato vertical|horizontal|ambos] [--salida archivo.mp4]
 //
-// La salida por omisión es salidas/<app>/<guion>-<formato>.mp4. Sin audio: la música se agrega al publicar.
+// La salida por omisión es salidas/<app>/<guion>-<formato>.mp4. Lleva efectos de sonido salvo `"audio": { "efectos": false }` (ver Audio.swift).
 import AVFoundation
 import CoreText
 import Foundation
@@ -43,6 +43,7 @@ let fuente: CTFontDescriptor? = marca.fuente.flatMap { f in
     (CTFontManagerCreateFontDescriptorsFromURL(carpetaApp.appendingPathComponent(f) as CFURL) as? [CTFontDescriptor])?.first
 }
 let recursos = Recursos(carpetaApp: carpetaApp, marca: marca)
+let audio = pistaDeAudio(guion, carpetaApp: carpetaApp)
 
 let formatos: [Formato] = switch formatoPedido {
 case nil: [guion.formato ?? .vertical]
@@ -54,6 +55,6 @@ for formato in formatos {
     let salida = salidaPedida.map { URL(fileURLWithPath: $0) }
         ?? raiz.appendingPathComponent("salidas/\(nombreApp)/\(nombreGuion)-\(formato.rawValue).mp4")
     try? FileManager.default.createDirectory(at: salida.deletingLastPathComponent(), withIntermediateDirectories: true)
-    let segundos = renderizar(guion, formato: formato, marca: marca, fuente: fuente, recursos: recursos, salida: salida)
+    let segundos = renderizar(guion, formato: formato, marca: marca, fuente: fuente, recursos: recursos, audio: audio, salida: salida)
     print("listo: \(salida.path) (\(String(format: "%.1f", segundos)) s, \(formato.rawValue))")
 }

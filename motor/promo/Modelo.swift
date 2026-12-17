@@ -4,6 +4,7 @@ import Foundation
 /// Guion de un video: lista de escenas en orden. Ver README, "Tipos de escena".
 struct Guion: Decodable {
     var formato: Formato?
+    var audio: Audio?           // música y ajustes; sin él, el video lleva solo los efectos
     var escenas: [Escena]
 }
 
